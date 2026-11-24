@@ -58,3 +58,7 @@ audits/
 docs
 
 UCSF-PCNSL*
+# revision scratch/render artifacts (2026-11-24)
+figures_for_manuscript_executed.ipynb
+*.ipynb.bak_*
+scripts/*.log
