@@ -62,3 +62,7 @@ UCSF-PCNSL*
 figures_for_manuscript_executed.ipynb
 *.ipynb.bak_*
 scripts/*.log
+
+# internal assistant files (do not publish)
+.claude/
+CLAUDE.md
