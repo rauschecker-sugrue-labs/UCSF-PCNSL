@@ -2,7 +2,7 @@
 PCNSL Data Loader Module
 
 Utilities for loading CNS lymphoma MRI data from the UCSF PCNSL dataset
-(pcnsl-dataset_v1.0 structure: pyalfe derivatives + clinical CSVs).
+(pcnsl-dataset_v2.0 structure: pyalfe derivatives + clinical CSVs).
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import nibabel as nib
 import pandas as pd
 
 # Default paths (relative to this file's location)
-DEFAULT_DATASET_PATH = Path(__file__).resolve().parent / "pcnsl-dataset_v1.0"
+DEFAULT_DATASET_PATH = Path(__file__).resolve().parent / "pcnsl-dataset_v2.0"
 DEFAULT_PYALFE_PATH = DEFAULT_DATASET_PATH / "pyalfe"
 DEFAULT_CSV_PATH = DEFAULT_DATASET_PATH / "clinical"
 
@@ -166,7 +166,7 @@ class AWSDataLoader:
     """
     Unified loader for the UCSF PCNSL dataset (pyalfe derivatives + clinical CSVs).
 
-    The dataset structure (pcnsl-dataset_v1.0):
+    The dataset structure (pcnsl-dataset_v2.0):
         pyalfe/sub-XXXX/ses-YYYY/
             dcm2niix_sidecars/    # Acquisition parameters
             dicom_headers/        # Raw DICOM tag JSONs

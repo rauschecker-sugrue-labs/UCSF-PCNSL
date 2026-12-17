@@ -1,6 +1,6 @@
 """Remove dates, times, site identifiers and private tags from released JSON metadata.
 
-The clinical CSVs in pcnsl-dataset_v1.0 carry randomly shifted dates, but the
+The clinical CSVs in pcnsl-dataset_v2.0 carry randomly shifted dates, but the
 per-series JSON metadata were exported with original acquisition dates/times and
 with scanner/site identifiers. This script cleans them in place:
 
@@ -31,8 +31,8 @@ non-zero if any targeted field remains.
 
 Usage
 -----
-    uv run python scripts/deidentify_json_metadata.py pcnsl-dataset_v1.0 --dry-run
-    uv run python scripts/deidentify_json_metadata.py pcnsl-dataset_v1.0
+    uv run python scripts/deidentify_json_metadata.py pcnsl-dataset_v2.0 --dry-run
+    uv run python scripts/deidentify_json_metadata.py pcnsl-dataset_v2.0
 """
 
 from __future__ import annotations
@@ -296,7 +296,7 @@ def verify_dataset(root: Path, ids_by_session: dict[Path, frozenset[str]]) -> in
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("dataset_root", type=Path, help="Path to pcnsl-dataset_v1.0")
+    parser.add_argument("dataset_root", type=Path, help="Path to pcnsl-dataset_v2.0")
     parser.add_argument("--dry-run", action="store_true", help="Report what would be removed without writing")
     args = parser.parse_args()
 

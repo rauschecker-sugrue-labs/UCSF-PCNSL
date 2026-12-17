@@ -13,7 +13,7 @@ This directory contains tutorials and utilities for working with the UCSF Primar
 The PCNSL dataset contains derived MRI data from 149 patients with primary CNS lymphoma. Raw MRI files are not distributed — the dataset consists entirely of processed derivatives:
 
 ```
-pcnsl-dataset_v1.0/
+pcnsl-dataset_v2.0/
 ├── pyalfe/                              # Imaging derivatives
 │   └── sub-XXXX/ses-YYYY/
 │       ├── dicom_headers/               # Raw DICOM tag JSONs
@@ -71,7 +71,7 @@ uv sync --extra dev            # Include Jupyter support
 ```python
 from pcnsl_data_loader import AWSDataLoader
 
-# Load from default pcnsl-dataset_v1.0 directory
+# Load from default pcnsl-dataset_v2.0 directory
 loader = AWSDataLoader()
 
 # List subjects

@@ -1,4 +1,4 @@
-"""Prepare pcnsl-dataset_v1.0 clinical CSVs and subject IDs for release.
+"""Prepare pcnsl-dataset_v2.0 clinical CSVs and subject IDs for release.
 
 Steps (run once, on the dataset as exported):
 
@@ -25,9 +25,9 @@ Steps (run once, on the dataset as exported):
 
 Usage
 -----
-    uv run python scripts/prepare_clinical_release.py pcnsl-dataset_v1.0 \\
+    uv run python scripts/prepare_clinical_release.py pcnsl-dataset_v2.0 \\
         --backup-dir ../pcnsl_release --dry-run
-    uv run python scripts/prepare_clinical_release.py pcnsl-dataset_v1.0 \\
+    uv run python scripts/prepare_clinical_release.py pcnsl-dataset_v2.0 \\
         --backup-dir ../pcnsl_release
 """
 
@@ -315,7 +315,7 @@ def main() -> int:
         tar.add(old_csv, arcname=OLD_CSV_DIR)
     pd.DataFrame(
         [(sub_id(o), sub_id(n) if n else "REMOVED") for o, n in mapping.items()], columns=["old_id", "new_id"]
-    ).to_csv(args.backup_dir / "subject_id_mapping_v1.0_export_to_release.csv", index=False)
+    ).to_csv(args.backup_dir / "subject_id_mapping_v2.0_export_to_release.csv", index=False)
     log.info(f"Backups written to {args.backup_dir.resolve()}")
 
     shutil.rmtree(pyalfe / args.remove_subject)

@@ -1,7 +1,7 @@
 """
 Shared fixtures for pcnsl_data_loader and figures_for_manuscript tests.
 
-Creates minimal fake dataset structures matching pcnsl-dataset_v1.0 layout
+Creates minimal fake dataset structures matching pcnsl-dataset_v2.0 layout
 (pyalfe derivatives + clinical CSVs) without needing real data.
 """
 
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 def tmp_pyalfe_dir(tmp_path):
     """Create a minimal pyalfe directory structure with 3 fake subjects.
 
-    Matches pcnsl-dataset_v1.0 layout:
+    Matches pcnsl-dataset_v2.0 layout:
         pyalfe/sub-XXXX/ses-YYYY/
             statistics/lesions_{SummaryLesions,IndividualLesions,radiomics}/
             masks/lesions_seg_comp/
@@ -115,7 +115,7 @@ def tmp_pyalfe_dir(tmp_path):
             with open(sidecar_dir / f"{subj}_{session}_{seq}.json", "w") as f:
                 json.dump(sidecar, f)
 
-        # DICOM tag JSONs (no DCMQ_ prefix in v1.0 layout)
+        # DICOM tag JSONs (no DCMQ_ prefix in v2.0 layout)
         dicom_dir = base / "dicom_headers"
         dicom_dir.mkdir(parents=True, exist_ok=True)
         for seq in ("FLAIR", "T1w", "ce-gadolinium_T1w", "DWI_ADC"):
