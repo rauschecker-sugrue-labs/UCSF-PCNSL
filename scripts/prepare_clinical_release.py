@@ -1,4 +1,4 @@
-"""Prepare pcnsl-dataset_v2.0 clinical CSVs and subject IDs for release.
+"""Prepare pcnsl-dataset_v1.0 clinical CSVs and subject IDs for release.
 
 Steps (run once, on the dataset as exported):
 
@@ -25,10 +25,13 @@ Steps (run once, on the dataset as exported):
 
 Usage
 -----
-    uv run python scripts/prepare_clinical_release.py pcnsl-dataset_v2.0 \\
+    uv run python scripts/prepare_clinical_release.py pcnsl-dataset_v1.0 \\
         --backup-dir ../pcnsl_release --dry-run
-    uv run python scripts/prepare_clinical_release.py pcnsl-dataset_v2.0 \\
+    uv run python scripts/prepare_clinical_release.py pcnsl-dataset_v1.0 \\
         --backup-dir ../pcnsl_release
+
+Note: this one-time script was run in November 2026 on the folder then named
+``pcnsl-dataset_v1.0``; that folder was renamed ``pcnsl-dataset_v2.0`` on 2026-12-17.
 """
 
 from __future__ import annotations
